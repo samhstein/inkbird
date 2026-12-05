@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Inkbird ISC-027BW",
+        "menu_options": {
+          "setup_code": "Paste a setup code",
+          "manual": "Enter details manually",
+          "tuya_import": "Import from Tuya"
+        }
+      },
+      "reconfigure": {
+        "title": "Update controller connection",
+        "data": {
+          "host": "Controller IPv4 address",
+          "local_key": "Tuya local key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the Tuya local key",
+        "data": {
+          "host": "Controller IPv4 address",
+          "local_key": "Tuya local key"
+        }
+      },
+      "manual": {
+        "title": "Connect Inkbird ISC-027BW",
+        "data": {
+          "device_id": "Tuya device ID",
+          "host": "Controller IPv4 address",
+          "local_key": "Tuya local key"
+        }
+      },
+      "setup_code": {
+        "title": "Paste your Inkbird setup code",
+        "description": "Run the Mac setup helper from the integration download, then paste the code here. It contains your local key, so keep it private.",
+        "data": {
+          "setup_code": "Setup code"
+        }
+      },
+      "tuya_import": {
+        "title": "Import your Inkbird from Tuya",
+        "description": "Select the grill from your signed-in Tuya integration. Enter its local IPv4 address from your router. Home Assistant will check the connection over Wi-Fi.",
+        "data": {
+          "device_id": "Inkbird grill",
+          "host": "Controller IPv4 address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the controller over the local network.",
+      "invalid_auth": "The controller rejected the local key.",
+      "invalid_host": "Enter a valid IPv4 address.",
+      "invalid_key": "Enter the 16-byte Tuya local key.",
+      "required": "Enter the Tuya device ID.",
+      "invalid_setup_code": "That setup code is invalid. Copy it again with the Mac setup helper.",
+      "tuya_device_unavailable": "That grill is no longer available in Tuya. Select it again."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured.",
+      "reauth_successful": "The local key was updated.",
+      "reconfigure_successful": "The controller connection was updated.",
+      "tuya_not_loaded": "Set up the built-in Tuya integration with Tuya Smart or Smart Life, then try again.",
+      "tuya_no_inkbird": "Tuya did not provide an ISC-027BW with a local key. Check that the grill appears in Tuya, or enter its credentials manually."
+    }
+  }
+}

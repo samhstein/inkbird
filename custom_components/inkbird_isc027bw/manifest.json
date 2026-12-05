@@ -1,0 +1,18 @@
+{
+  "domain": "inkbird_isc027bw",
+  "name": "Inkbird ISC-027BW",
+  "codeowners": [
+    "@samhstein"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/samhstein/inkbird",
+  "dependencies": [
+    "frontend"
+  ],
+  "issue_tracker": "https://github.com/samhstein/inkbird/issues",
+  "iot_class": "local_push",
+  "requirements": [
+    "tinytuya==1.21.2"
+  ],
+  "version": "1.0.0"
+}
