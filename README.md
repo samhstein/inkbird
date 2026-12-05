@@ -12,10 +12,29 @@ Local control of an Inkbird ISC-027BW grill controller over Wi-Fi. Temperatures,
 
 Go to **Settings → Devices & services → Add integration → Inkbird ISC-027BW**.
 
-- **Enter details manually:** the controller's IPv4 address, device ID, and Tuya local key. Get the device ID and local key with the [TinyTuya wizard](https://github.com/jasonacox/tinytuya).
+- **Enter details manually:** the controller's IPv4 address, device ID, and Tuya local key. Get the device ID and local key by following the steps below.
 - **Import from Tuya:** if the built-in Tuya integration already has the controller loaded, pick it from the list and enter its IPv4 address.
 
 Keep the local key private. If the controller is re-paired, the key changes, and Home Assistant will ask for the new one.
+
+### Get the device ID and local key
+
+The controller has to be registered to a Tuya account. The [TinyTuya](https://github.com/jasonacox/tinytuya) wizard uses a free Tuya IoT Platform project to read the device ID and local key from that account.
+
+1. Create a free account at [iot.tuya.com](https://iot.tuya.com) and create a Cloud project. Choose the data center that matches your region.
+2. In the project, link the Tuya app account the controller is registered to. The project shows a QR code to scan in the Tuya Smart or Smart Life app.
+3. Copy the project's **API key** (Access ID) and **API secret**.
+4. Install TinyTuya and run the wizard:
+
+   ```sh
+   pip install tinytuya
+   python3 -m tinytuya wizard
+   ```
+
+5. Enter the API key and secret. For the device ID, enter `scan` to find a device on your network, or enter any device ID from your Tuya account. Enter your region: `us`, `us-e`, `eu`, `eu-w`, `in`, `sg`, or `cn`.
+6. The wizard lists your devices with their IDs and local keys, and saves them to `devices.json`. Copy the ID and local key for the ISC-027BW. Keep `devices.json` and the wizard's API secret private, and do not commit them to a repository.
+
+The IPv4 address comes from your router. Use the controller's DHCP reservation so it does not change.
 
 ## Using the controller
 

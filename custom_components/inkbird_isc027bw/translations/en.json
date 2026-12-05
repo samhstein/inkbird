@@ -4,7 +4,6 @@
       "user": {
         "title": "Connect Inkbird ISC-027BW",
         "menu_options": {
-          "setup_code": "Paste a setup code",
           "manual": "Enter details manually",
           "tuya_import": "Import from Tuya"
         }
@@ -31,13 +30,6 @@
           "local_key": "Tuya local key"
         }
       },
-      "setup_code": {
-        "title": "Paste your Inkbird setup code",
-        "description": "Run the Mac setup helper from the integration download, then paste the code here. It contains your local key, so keep it private.",
-        "data": {
-          "setup_code": "Setup code"
-        }
-      },
       "tuya_import": {
         "title": "Import your Inkbird from Tuya",
         "description": "Select the grill from your signed-in Tuya integration. Enter its local IPv4 address from your router. Home Assistant will check the connection over Wi-Fi.",
@@ -53,7 +45,6 @@
       "invalid_host": "Enter a valid IPv4 address.",
       "invalid_key": "Enter the 16-byte Tuya local key.",
       "required": "Enter the Tuya device ID.",
-      "invalid_setup_code": "That setup code is invalid. Copy it again with the Mac setup helper.",
       "tuya_device_unavailable": "That grill is no longer available in Tuya. Select it again."
     },
     "abort": {

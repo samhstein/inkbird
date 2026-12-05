@@ -16,7 +16,6 @@ from homeassistant.helpers.selector import (
 )
 
 from .client import CONF_LOCAL_KEY, DOMAIN, AuthenticationFailed, Client, ConnectionFailed
-from .setup_code import decode_setup_code
 
 
 def _ipv4(value: str) -> str:
@@ -28,7 +27,7 @@ class InkbirdConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def async_step_user(self, user_input=None):
         return self.async_show_menu(
-            step_id="user", menu_options=["tuya_import", "manual", "setup_code"]
+            step_id="user", menu_options=["tuya_import", "manual"]
         )
 
     async def async_step_tuya_import(self, user_input=None):
@@ -79,28 +78,6 @@ class InkbirdConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="tuya_import",
             data_schema=self.add_suggested_values_to_schema(schema, suggested),
-            errors=errors,
-        )
-
-    async def async_step_setup_code(self, user_input=None):
-        errors = {}
-        if user_input is not None:
-            try:
-                host, device_id, local_key = decode_setup_code(user_input["setup_code"])
-            except ValueError:
-                errors["setup_code"] = "invalid_setup_code"
-            else:
-                result, error = await self._save(host, device_id, local_key)
-                if error is None:
-                    return result
-                errors["base"] = error
-        return self.async_show_form(
-            step_id="setup_code",
-            data_schema=vol.Schema({
-                vol.Required("setup_code"): TextSelector(
-                    TextSelectorConfig(type=TextSelectorType.PASSWORD)
-                )
-            }),
             errors=errors,
         )
 
